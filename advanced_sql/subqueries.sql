@@ -13,10 +13,7 @@ FROM skills_dim
     INNER JOIN remote_jobs ON remote_jobs.skill_id = skills_dim.skill_id
 ORDER BY remote_jobs.jobs_count DESC
 LIMIT 5;
-/*
- Identify the top 5 skills that are most frequently mentioned in job postings. 
- Use a subquery to find the skill IDs with the highest counts in the skills_job_dim table and then join this result with the skills_dim table to get the skill names.
- */
+
 WITH skills_to_job AS (
     SELECT skill_id,
         COUNT(job_id) AS jobs_count
@@ -29,15 +26,7 @@ FROM skills_dim
     INNER JOIN skills_to_job ON skills_dim.skill_id = skills_to_job.skill_id
 ORDER BY jobs_count DESC
 LIMIT 5;
-/* 
- 
- Determine the size category ('Small', 'Medium', or 'Large') for each company by first identifying the number of job postings they have. 
- Use a subquery to calculate the total job postings per company. A company is considered 'Small' if it has less than 10 job postings, 
- 'Medium' if the number of job postings is between 10 and 50, 
- and 'Large' if it has more than 50 job postings. 
- Implement a subquery to aggregate job counts per company before classifying them based on size.
- 
- */
+
 SELECT company_id,
     company_name,
     jobs_count,
@@ -56,11 +45,6 @@ FROM (
             company_dim.name
     )
 ORDER BY company_id;
-/*
- Your goal is to find the names of companies that have an average salary greater than the overall average salary across all job postings.
- 
- You'll need to use two tables: company_dim (for company names) and job_postings_fact (for salary data). The solution requires using subqueries.
- */
 
 SELECT 
     company_dim.name, 
