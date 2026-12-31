@@ -1,7 +1,4 @@
-/*
- Identify companies with the most diverse (unique) job titles.
- Use a CTE to count the number of unique job titles per company, then select companies with the highest diversity in job titles.
- */
+
 WITH companies_unique_jobs AS (
     SELECT company_id,
         COUNT(DISTINCT job_title) AS num_unique_jobs
@@ -13,10 +10,7 @@ SELECT name,
 FROM company_dim
     INNER JOIN companies_unique_jobs ON company_dim.company_id = companies_unique_jobs.company_id
 ORDER BY num_unique_jobs DESC;
-/*
- Explore job postings by listing job id, job titles, company names, and their average salary rates, while categorizing these salaries relative to the average in their respective countries. 
- Include the month of the job posted date. Use CTEs, conditional logic, and date functions, to compare individual salaries with national averages.
- */
+
 WITH country_avg_salary AS (
     SELECT job_country,
         AVG(salary_year_avg) AS country_salary_rate
@@ -40,16 +34,6 @@ FROM job_postings_fact
     INNER JOIN country_avg_salary ON job_postings_fact.job_country = country_avg_salary.job_country
 ORDER BY posting_month DESC;
 
-/*
-Your goal is to calculate two metrics for each company:
-
-The number of unique skills required for their job postings.
-
-The highest average annual salary among job postings that require at least one skill.
-
-Your final query should return the company name, the count of unique skills, and the highest salary. For companies with no skill-related job postings, the skill count should be 0 and the salary should be null.
-
-*/
 WITH required_skills AS (
     SELECT 
         company_dim.company_id,
