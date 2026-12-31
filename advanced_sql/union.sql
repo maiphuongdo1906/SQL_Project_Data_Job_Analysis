@@ -44,11 +44,6 @@ WHERE
 )
 ORDER BY job_id;
 
-/*
-Retrieve the job id, job title short, job location, job via, skill and skill type for each job posting from the first quarter (January to March). 
-Using a subquery to combine job postings from the first quarter (these tables were created in the Advanced Section - Practice Problem 6 Video) Only include postings with an average yearly salary greater than $70,000.
-*/
-
 SELECT 
     first_quarter_jobs.job_id,
     job_title_short,
@@ -71,12 +66,6 @@ FROM (
     LEFT JOIN skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id
 WHERE salary_year_avg > 70000
 ORDER BY first_quarter_jobs.job_id;
-
-/*
-Analyze the monthly demand for skills by counting the number of job postings for each skill in the first quarter (January to March), 
-utilizing data from separate tables for each month. Ensure to include skills from all job postings across these months. 
-The tables for the first quarter job postings were created in Practice Problem 6.
-*/
 
 SELECT 
     skills_dim.skills,
